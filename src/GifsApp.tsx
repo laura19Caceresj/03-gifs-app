@@ -1,3 +1,7 @@
+import { GifList } from "./gifs/components/GifList"
+import { PreviousSearches } from "./gifs/components/PreviousSearches"
+import { CustomHeader } from "./shared/components/CustomHeader"
+import { SearchBar } from "./shared/components/SearchBar"
 import { mockGifs } from "./mock-data/gifs.mock"
 
 export const GifsApp = () => {
@@ -5,42 +9,21 @@ export const GifsApp = () => {
 
         <>
             {/*Header*/}
-            <h1>Buscador de Gifs</h1>
-            <p>Descubre y comparte el gif perfecto</p>
+            <CustomHeader title="Buscador de gifs"
+                description="Descubre y comparte el Gif perfecto" />
+
             {/*Search */}
-            <div className="search-container">
-                <input type="text" placeholder="Buscar gifs" />
-                <button>Buscar</button>
-            </div >
+            <SearchBar placeholder="Busca lo que quieras" />
+
 
             {/*Busquedas previas*/}
+            <PreviousSearches searches={['Goku', 'Dragon Ball Z']} />
 
-            <div className="previous-searches">
-                <h2>Busquedas previas</h2>
-                <ul className="previous-searches-list">
-                    <li>Goku</li>
-                    <li>Saitama</li>
-                    <li>Elden  ring</li>
-                </ul>
+            {/*Gifs*/}
+            <GifList gifs={mockGifs} />
 
 
-                {/*Gifs*/}
 
-                <div className="gifs-container">
-                    {mockGifs.map((gif) => (
-                        <div key={gif.id} className="gif-card">
-                            <img src={gif.url} alt={gif.title} />
-                            <h3>{gif.title}</h3>
-                            <p>
-                                {gif.width} x {gif.height} (1.5mb)
-                            </p>
-
-                        </div>
-                    ))
-                    }
-                </div>
-
-            </div>
         </>
 
 
