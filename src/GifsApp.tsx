@@ -3,13 +3,23 @@ import { PreviousSearches } from "./gifs/components/PreviousSearches"
 import { CustomHeader } from "./shared/components/CustomHeader"
 import { SearchBar } from "./shared/components/SearchBar"
 import { mockGifs } from "./mock-data/gifs.mock"
+import { useState } from "react"
+
 
 export const GifsApp = () => {
+
+    const [previousTerms, setPreviousTerms] = useState(['dragon ball z']);
+
+    const handleTermClicked = (term: string) => {
+        console.log({ term });
+    }
+
     return (
 
         <>
             {/*Header*/}
-            <CustomHeader title="Buscador de gifs"
+            <CustomHeader
+                title="Buscador de gifs"
                 description="Descubre y comparte el Gif perfecto" />
 
             {/*Search */}
@@ -17,7 +27,10 @@ export const GifsApp = () => {
 
 
             {/*Busquedas previas*/}
-            <PreviousSearches searches={['Goku', 'Dragon Ball Z']} />
+            <PreviousSearches
+                searches={previousTerms}
+                onLabelClicked={handleTermClicked}
+            />
 
             {/*Gifs*/}
             <GifList gifs={mockGifs} />
