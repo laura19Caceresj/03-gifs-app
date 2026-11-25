@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 interface Props {
     placeholder?: string;
@@ -15,7 +15,17 @@ export const SearchBar = ({ placeholder = 'Buscar', onQuery }: Props) => {
         //setQuery('');
     };
 
+    useEffect(() => {
+        const timeoutId = setTimeout(() => {
+            onQuery(query)
+        }, 700);
 
+
+        return () => {
+            clearTimeout(timeoutId);
+        };
+
+    }, [query, onQuery]);
 
     const handlekeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
         if (event.key == 'Enter') {
