@@ -17,11 +17,11 @@ export const SearchBar = ({ placeholder = 'Buscar', onQuery }: Props) => {
 
 
 
-    const handlekeyDown = (event) => {
+    const handlekeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
         if (event.key == 'Enter') {
             handleSearch();
         }
-    }
+    };
 
     return (
         <div className="search-container">
@@ -30,11 +30,7 @@ export const SearchBar = ({ placeholder = 'Buscar', onQuery }: Props) => {
                 placeholder={placeholder}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                    if (event.key == 'Enter') {
-                        handleSearch();
-                    }
-                }}
+                onKeyDown={handlekeyDown}
             />
 
             <button onClick={handleSearch}>Buscar</button>
