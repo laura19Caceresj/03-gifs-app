@@ -14,7 +14,14 @@ export const GifsApp = () => {
         console.log({ term });
     }
 
+    const handleSearch = ((query: string) => {
+        console.log({ query });
+    });
+
+
     return (
+
+
 
         <>
             {/*Header*/}
@@ -23,7 +30,10 @@ export const GifsApp = () => {
                 description="Descubre y comparte el Gif perfecto" />
 
             {/*Search */}
-            <SearchBar placeholder="Busca lo que quieras" />
+            <SearchBar
+                placeholder="Busca lo que quieras"
+                onQuery={handleSearch}
+            />
 
 
             {/*Busquedas previas*/}
@@ -34,12 +44,7 @@ export const GifsApp = () => {
 
             {/*Gifs*/}
             <GifList gifs={mockGifs} />
-
-
-
         </>
+    );
 
-
-
-    )
-}
+};
