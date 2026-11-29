@@ -14,9 +14,27 @@ export const GifsApp = () => {
         console.log({ term });
     }
 
-    const handleSearch = ((query: string) => {
-        console.log({ query });
+    const handleSearch = ((query: string = '') => {
+
+        //Validar que el query **no este vacio**
+        if (query.length === 0) return;
+
+        //Convertir el query a minúsculas y eliminar espacios en blanco
+        query = query.trim().toLowerCase();
+
+        //Evitar búsquedas duplicadas verificando si el término ya 
+        // existe en previousTerms ( si existe, no hacer nada )
+        if (previousTerms.includes(query)) return;
+
+
+        //Actualizar previousTerms agregando el nuevo término al
+        //  inicio y limitando a 8 elementos máximo, es decir no 
+        // puede ser un arreglo de más de 8.
+        setPreviousTerms([query, ...previousTerms.splice(0, 7)]);
+
+
     });
+
 
 
     return (
