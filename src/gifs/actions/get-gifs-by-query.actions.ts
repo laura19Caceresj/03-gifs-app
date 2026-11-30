@@ -1,4 +1,5 @@
-import axios from "axios";
+import { giphyApi } from "../api/giphy.api";
+
 import type { GiphyResponse } from "../interfaces/giphy.response";
 import type { Gif } from "../interfaces/gif.interface";
 
@@ -6,20 +7,12 @@ import type { Gif } from "../interfaces/gif.interface";
 
 export const getGifsByQuery = async (query: string): Promise<Gif[]> => {
 
-    const response = await axios.get<GiphyResponse>(
-        'https://api.giphy.com/v1/gifs/search',
-        {
-            params: {
-                q: query,
-                limit: 10,
-                lang: 'es',
-                api_key: 'SQm6jKtbLgBZZLeBtO3d4FKDFwcwTDs2',
-
-            },
-
-        }
-
-    );
+    const response = await giphyApi<GiphyResponse>('/search', {
+        params: {
+            q: query,
+            limit: 10,
+        },
+    });
 
     return response.data.data.map((gif) => ({
         id: gif.id,
@@ -29,6 +22,4 @@ export const getGifsByQuery = async (query: string): Promise<Gif[]> => {
         height: Number(gif.images.original.height),
 
     }));
-
-    // fetch(`https://api.giphy.com/v1/gifs/search?api_key=SQm6jKtbLgBZZLeBtO3d4FKDFwcwTDs2&q=${query}&limit=10&lang=es`)
-}
+};
