@@ -4,6 +4,7 @@ import { CustomHeader } from "./shared/components/CustomHeader"
 import { SearchBar } from "./shared/components/SearchBar"
 import { mockGifs } from "./mock-data/gifs.mock"
 import { useState } from "react"
+import { getGifsByQuery } from "./gifs/actions/get-gifs-by-query.actions"
 
 
 export const GifsApp = () => {
@@ -14,13 +15,13 @@ export const GifsApp = () => {
         console.log({ term });
     }
 
-    const handleSearch = ((query: string = '') => {
+    const handleSearch = async (query: string = '') => {
 
+        query = query.trim().toLowerCase();
         //Validar que el query **no este vacio**
         if (query.length === 0) return;
 
         //Convertir el query a minúsculas y eliminar espacios en blanco
-        query = query.trim().toLowerCase();
 
         //Evitar búsquedas duplicadas verificando si el término ya 
         // existe en previousTerms ( si existe, no hacer nada )
@@ -30,11 +31,12 @@ export const GifsApp = () => {
         //Actualizar previousTerms agregando el nuevo término al
         //  inicio y limitando a 8 elementos máximo, es decir no 
         // puede ser un arreglo de más de 8.
-        setPreviousTerms([query, ...previousTerms.splice(0, 7)]);
+        setPreviousTerms([query, ...previousTerms.splice(0, 8)]);
 
+        const gifs = await getGifsByQuery(query);
 
-    });
-
+        console.log({ gifs });
+    };
 
 
     return (
