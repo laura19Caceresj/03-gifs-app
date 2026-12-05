@@ -12,6 +12,7 @@ export const GifsApp = () => {
     const [gifs, setGifs] = useState<Gif[]>([])
 
     const [previousTerms, setPreviousTerms] = useState<string[]>([]);
+
     const handleTermClicked = (term: string) => {
         console.log({ term });
     }
