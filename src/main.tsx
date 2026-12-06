@@ -8,8 +8,8 @@ import { MyCounterApp } from './counter/MyCounterApp'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/*<GifsApp />*/}
+    <GifsApp />
 
-    <MyCounterApp />
+    {/** <MyCounterApp />*/}
   </StrictMode>
 )
