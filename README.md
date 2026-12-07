@@ -76,3 +76,16 @@ export default defineConfig([
 ])
 
 ```
+
+
+```
+## Aplicación desplegada
+
+La aplicación se encuentra disponible en línea:
+
+ **Enlace de la aplicación:** https://buscador-gifs-react999.netlify.app/
+
+### Plataforma de despliegue
+- Netlify
+- Estado: Desplegada
+```
