@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { getGifsByQuery } from '../actions/get-gifs-by-query.actions';
 import type { Gif } from '../interfaces/gif.interface';
 

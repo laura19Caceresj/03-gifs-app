@@ -4,7 +4,6 @@ import './index.css'
 
 
 import { GifsApp } from './GifsApp'
-import { MyCounterApp } from './counter/MyCounterApp'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
